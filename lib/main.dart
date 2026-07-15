@@ -1,4 +1,5 @@
 import 'package:development/app_screens/home_page.dart';
+import 'package:development/main_shell.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: HomePage(),
+      home: MainShell(),
     );
   }
 }
