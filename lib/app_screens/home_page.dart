@@ -1,4 +1,5 @@
 import 'package:development/data_structures/transaction.dart';
+import 'package:development/widgets/transaction_card.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -15,13 +16,13 @@ class _HomePageState extends State<HomePage> {
   double totalExpense = 0;
   late double balance = totalIncome - totalExpense;
   List<Transaction> transactions = [
-
+    Transaction(title: "ff", amount: 12, date: DateTime.now(), category: Categories.work, transactionType: TransactionType.income),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
+
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           
@@ -148,7 +149,11 @@ class _HomePageState extends State<HomePage> {
                     fontSize: 32,
                     color: Colors.black
                   ),
-                )
+                ),
+
+                SizedBox(height: 15,),
+
+                TransactionCard(transaction: transactions[0]),
 
 
               ],
