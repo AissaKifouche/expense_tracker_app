@@ -8,10 +8,23 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+  String username = "Aissa";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("home page"),),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Text(
+          "Hello, $username",
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 32,
+          ),
+        ),
+      ),
+      body: Column(),
     );
   }
 }

@@ -16,7 +16,7 @@ class _MainShellState extends State<MainShell> {
 
   int _selectedIndex = 0;
 
-  void _onItemTaped (int index) {
+  void _onItemTapped (int index) {
     setState(() {
       _selectedIndex = index;
     });
@@ -37,9 +37,10 @@ class _MainShellState extends State<MainShell> {
       ),
 
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         currentIndex: _selectedIndex,
-        onTap: _onItemTaped,
+        onTap: _onItemTapped,
         items: [
           //home page icon
           BottomNavigationBarItem(
