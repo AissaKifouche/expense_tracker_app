@@ -1,3 +1,4 @@
+import 'package:development/data_structures/transaction.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -10,10 +11,29 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
 
   String username = "Aissa";
+  double totalIncome = 0;
+  double totalExpense = 0;
+  late double balance = totalIncome - totalExpense;
+  List<Transaction> transactions = [
+
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          
+        },
+        backgroundColor: Color(0xFF004231),
+        child: Icon(
+          Icons.add,
+          color: Colors.white,
+        ),
+      ),
+      
+      
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(
@@ -24,7 +44,118 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      body: Column(),
+      
+      
+      
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(30.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                //the balance card
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      color: Color(0xFF004231),
+                      borderRadius: BorderRadius.circular(30)
+                  ),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 11,),
+                      Text(
+                        "\$ $balance",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                        ),
+                      ),
+
+                      SizedBox(height: 8,),
+
+                      Text(
+                        "Current Balance",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24
+                        ),
+                      ),
+
+                      SizedBox(height: 11,)
+                    ],
+                  )
+                ),
+
+                SizedBox(height: 30,),
+
+                //the row for income and expenses cards
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+
+                    //the income card
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 20),
+                        decoration: BoxDecoration(
+                          color: Color(0xFF30DE5B),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "\$$totalIncome",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    
+                    SizedBox(width: 20,),
+                    
+                    //the expenses card
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 20),
+                        decoration: BoxDecoration(
+                          color: Color(0xFFEC1A1A),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "\$$totalExpense",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+
+                SizedBox(height: 40,),
+
+
+                //last transactions title
+                Text(
+                  "Last Transactions",
+                  style: TextStyle(
+                    fontSize: 32,
+                    color: Colors.black
+                  ),
+                )
+
+
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
