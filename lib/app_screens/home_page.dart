@@ -1,4 +1,5 @@
 import 'package:development/data_structures/transaction.dart';
+import 'package:development/widgets/add_transaction.dart';
 import 'package:development/widgets/transaction_card.dart';
 import 'package:flutter/material.dart';
 
@@ -23,9 +24,37 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
 
+
+
+      /*
+      floatingActionButton: FloatingActionButton(
+        shape: CircleBorder(),
+        onPressed: (){
+          showModalBottomSheet(
+            context: context,
+            backgroundColor: Color(0xFF9FC2F0),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(30))),
+            builder: (context) => AddTaskSheet(onTaskAdded: _addNewTask,),
+          );
+        },
+        backgroundColor: Color(0xFF9FC2F0),
+        child: Icon(
+          Icons.add,
+          color: Colors.white,
+          size: 50,
+        ),
+      ),*/
+
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          
+          showModalBottomSheet(
+            context: context,
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(25)),
+            ),
+            builder: (context) => AddTransaction(),
+          );
         },
         backgroundColor: Color(0xFF004231),
         child: Icon(
