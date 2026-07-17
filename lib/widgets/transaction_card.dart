@@ -45,13 +45,15 @@ class _TransactionCardState extends State<TransactionCard> {
           ),
         ),
 
-        child: _compactLayout(),
-
+        child: _isExpanded ?
+            _expandedLayout()
+            : _compactLayout(),
       ),
     );
   }
 
 
+  //the compact layout of a transaction
   Widget _compactLayout (){
     return IntrinsicHeight(
       child: Row(
@@ -80,7 +82,7 @@ class _TransactionCardState extends State<TransactionCard> {
           SizedBox(width: 10,),
 
           VerticalDivider(
-            thickness: 8,
+            thickness: 5,
             color: cardBorderColor,
             radius: BorderRadius.circular(30),
           ),
@@ -97,6 +99,119 @@ class _TransactionCardState extends State<TransactionCard> {
 
         ],
       ),
+    );
+  }
+
+  //the expanded layout
+  Widget _expandedLayout() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+
+        //title text
+        Text(
+          widget.transaction.title,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 18,
+            letterSpacing: 2,
+          ),
+        ),
+
+
+        //a divider
+        Divider(
+          height: 20,
+          thickness: 3,
+          color: cardBorderColor,
+          radius: BorderRadius.circular(20),
+        ),
+
+        Text(
+          widget.transaction.transactionType.name,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 18,
+            letterSpacing: 2,
+          ),
+        ),
+
+        Divider(
+          height: 20,
+          thickness: 3,
+          color: cardBorderColor,
+          radius: BorderRadius.circular(20),
+        ),
+
+        Text(
+          widget.transaction.category.name,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 18,
+            letterSpacing: 2,
+          ),
+        ),
+
+        Divider(
+          height: 20,
+          thickness: 3,
+          color: cardBorderColor,
+          radius: BorderRadius.circular(20),
+        ),
+        
+        Text(
+          DateFormat("MMMM d, yyyy").format(widget.transaction.date),
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 18,
+            letterSpacing: 2,
+          ),
+        ),
+
+        Divider(
+          height: 20,
+          thickness: 3,
+          color: cardBorderColor,
+          radius: BorderRadius.circular(20),
+        ),
+
+
+        //the amount in green or red
+        Text(
+          (widget.transaction.transactionType  == TransactionType.income) ?
+              "+ \$ ${widget.transaction.amount}"
+              : "- \$ ${widget.transaction.amount}",
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: (widget.transaction.transactionType == TransactionType.income) ?
+                Colors.green
+                : Colors.red,
+            fontSize: 18,
+            letterSpacing: 2,
+          ),
+        ),
+
+        // to show only if there is some note
+        if (widget.transaction.note != null) ...[
+          Divider(
+            height: 20,
+            thickness: 3,
+            color: cardBorderColor,
+            radius: BorderRadius.circular(20),
+          ),
+
+          Text(
+            widget.transaction.note!,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 18,
+              letterSpacing: 2
+            ),
+          ),
+        ]
+
+
+      ],
     );
   }
 
