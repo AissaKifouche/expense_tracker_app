@@ -60,7 +60,7 @@ class _HomePageState extends State<HomePage> {
                   width: double.infinity,
                   decoration: BoxDecoration(
                       color: Color(0xFF004231),
-                      borderRadius: BorderRadius.circular(30)
+                      borderRadius: BorderRadius.circular(20)
                   ),
                   child: Column(
                     children: [
@@ -101,7 +101,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         decoration: BoxDecoration(
                           color: Color(0xFF30DE5B),
-                          borderRadius: BorderRadius.circular(30),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         child: Center(
                           child: Text(
@@ -123,7 +123,7 @@ class _HomePageState extends State<HomePage> {
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         decoration: BoxDecoration(
                           color: Color(0xFFEC1A1A),
-                          borderRadius: BorderRadius.circular(30),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         child: Center(
                           child: Text(
@@ -154,7 +154,6 @@ class _HomePageState extends State<HomePage> {
                 SizedBox(height: 15,),
 
                 TransactionCard(transaction: transactions[0]),
-
 
               ],
             ),

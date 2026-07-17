@@ -31,14 +31,32 @@ class _TransactionCardState extends State<TransactionCard> {
         });
       },
 
-      borderRadius: BorderRadius.circular(30),
+      onLongPress: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text("${widget.transaction.title} is deleted"),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadiusGeometry.circular(12),
+            ),
+            action: SnackBarAction(
+              label: "Undo",
+              onPressed: (){
+
+              },
+            ),
+          ),
+        );
+      },
+
+      borderRadius: BorderRadius.circular(20),
       child: AnimatedContainer(
         duration: Duration(milliseconds: 500),
         padding: EdgeInsets.symmetric(vertical: 12, horizontal: 10),
         curve: Curves.bounceIn,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: cardBorderColor,
             width: 8,
