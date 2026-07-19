@@ -20,30 +20,13 @@ class _HomePageState extends State<HomePage> {
     Transaction(title: "ff", amount: 12, dateTime: DateTime.now(), category: Categories.work, transactionType: TransactionType.income, note: "everfbdfbfddddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"),
   ];
 
+  void _addNewTask(String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note){}
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
 
 
-
-      /*
-      floatingActionButton: FloatingActionButton(
-        shape: CircleBorder(),
-        onPressed: (){
-          showModalBottomSheet(
-            context: context,
-            backgroundColor: Color(0xFF9FC2F0),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(30))),
-            builder: (context) => AddTaskSheet(onTaskAdded: _addNewTask,),
-          );
-        },
-        backgroundColor: Color(0xFF9FC2F0),
-        child: Icon(
-          Icons.add,
-          color: Colors.white,
-          size: 50,
-        ),
-      ),*/
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {
@@ -53,7 +36,7 @@ class _HomePageState extends State<HomePage> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(25)),
             ),
-            builder: (context) => AddTransaction(),
+            builder: (context) => AddTransaction(onTransactionAdded: _addNewTask,),
           );
         },
         backgroundColor: Color(0xFF004231),

@@ -1,8 +1,12 @@
+import 'package:development/data_structures/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class AddTransaction extends StatefulWidget {
-  const AddTransaction({super.key});
+
+  final Function (String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note) onTransactionAdded;
+
+  const AddTransaction({super.key, required this.onTransactionAdded});
 
   @override
   State<AddTransaction> createState() => _AddTransactionState();
@@ -12,31 +16,28 @@ class _AddTransactionState extends State<AddTransaction> {
 
   //controllers of the text fields
   final _titleController = TextEditingController();
-  final _transactionType = TextEditingController();
-  final _transactionCategory = TextEditingController();
-  final _transactionAmount = TextEditingController();
-  final _transactionDate = TextEditingController();
-  final _transactionNote = TextEditingController();
+  final _transactionAmountController = TextEditingController();
+  final _transactionDateController = TextEditingController();
+  final _transactionNoteController = TextEditingController();
 
-  List<String> categories = ["foodAndDrinks", "work", "transport", "carExpenses", "billsAndSubscriptions", "shopping", "entertainment", "health", "education", "salary", "gift", "investments", "freelance"];
-  List<String> transactionTypes = ["income", "expense"];
+  TransactionType? _selectedType;
+  Categories? _selectedCategory;
+  DateTime? _selectedDateTime;
 
 
   @override
   void dispose() {
     _titleController.dispose();
-    _transactionType.dispose();
-    _transactionCategory.dispose();
-    _transactionAmount.dispose();
-    _transactionDate.dispose();
-    _transactionNote.dispose();
+    _transactionAmountController.dispose();
+    _transactionDateController.dispose();
+    _transactionNoteController.dispose();
     super.dispose();
   }
 
 
 
   Future<void> _pickDateAndTime(BuildContext context) async {
-    DateTime ? _pickedDateTime;
+    DateTime ? pickedDateTime;
     final DateTime? pickedDate = await showDatePicker(
       context: context,
       firstDate: DateTime(2020),
@@ -78,7 +79,7 @@ class _AddTransactionState extends State<AddTransaction> {
     if (pickedTime == null) return;
 
     setState(() {
-      _pickedDateTime = DateTime(
+      _selectedDateTime = DateTime(
         pickedDate.year,
         pickedDate.month,
         pickedDate.day,
@@ -87,7 +88,7 @@ class _AddTransactionState extends State<AddTransaction> {
       );
     });
 
-    _transactionDate.text = DateFormat('MMMM d, yyyy - h:mm a').format(_pickedDateTime!);
+    _transactionDateController.text = DateFormat('MMMM d, yyyy - HH:mm ').format(pickedDateTime!);
 
   }
 
@@ -141,7 +142,7 @@ class _AddTransactionState extends State<AddTransaction> {
             SizedBox(height: 16,),
 
             //to select income or expense
-            DropdownMenu<String>(
+            DropdownMenu<TransactionType>(
               inputDecorationTheme: InputDecorationTheme(
                   labelStyle: TextStyle(color: Colors.black),
                   floatingLabelStyle: TextStyle(color: Colors.grey),
@@ -161,11 +162,16 @@ class _AddTransactionState extends State<AddTransaction> {
               label: Text("choose a category"),
               enableSearch: true,
               width: double.infinity,
-              controller: _transactionType,
-              dropdownMenuEntries: transactionTypes.map<DropdownMenuEntry<String>>( (String value ) {
-                return DropdownMenuEntry<String> (
+              expandedInsets: EdgeInsets.zero,
+              onSelected: (TransactionType? value){
+                setState(() {
+                  _selectedType = value;
+                });
+              },
+              dropdownMenuEntries: TransactionType.values.map( ( value ) {
+                return DropdownMenuEntry<TransactionType> (
                   value : value,
-                  label : value,
+                  label : value.name,
                 );
               }).toList(),
             ),
@@ -173,7 +179,7 @@ class _AddTransactionState extends State<AddTransaction> {
             SizedBox(height: 16,),
 
             //to select the category
-            DropdownMenu<String>(
+            DropdownMenu<Categories>(
               inputDecorationTheme: InputDecorationTheme(
                 labelStyle: TextStyle(color: Colors.black),
                 floatingLabelStyle: TextStyle(color: Colors.grey),
@@ -193,11 +199,15 @@ class _AddTransactionState extends State<AddTransaction> {
               label: Text("choose a category"),
               enableSearch: true,
               width: double.infinity,
-              controller: _transactionCategory,
-              dropdownMenuEntries: categories.map<DropdownMenuEntry<String>>( (String value ) {
-                return DropdownMenuEntry<String> (
+              onSelected: (Categories? value){
+                setState(() {
+                  _selectedCategory =value;
+                });
+              },
+              dropdownMenuEntries: Categories.values.map<DropdownMenuEntry<Categories>>( ( value ) {
+                return DropdownMenuEntry<Categories> (
                   value : value,
-                  label : value,
+                  label : value.name,
                 );
               }).toList(),
             ),
@@ -207,7 +217,7 @@ class _AddTransactionState extends State<AddTransaction> {
 
             //to type the amount
             TextField(
-              controller: _transactionAmount,
+              controller: _transactionAmountController,
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                   labelText: "Type the amount",
@@ -234,7 +244,7 @@ class _AddTransactionState extends State<AddTransaction> {
 
             //to type date and time
             TextField(
-              controller: _transactionDate,
+              controller: _transactionDateController,
               readOnly: true,
               onTap:() => _pickDateAndTime(context),
               decoration: InputDecoration(
@@ -264,7 +274,7 @@ class _AddTransactionState extends State<AddTransaction> {
 
             //the notes field
             TextField(
-              controller: _transactionNote,
+              controller: _transactionNoteController,
               decoration: InputDecoration(
                 labelText: "Notes (optional)",
                 labelStyle: TextStyle(color: Colors.black),
@@ -284,10 +294,108 @@ class _AddTransactionState extends State<AddTransaction> {
               ),
             ),
 
+            SizedBox(height: 16,),
 
-            //a row for the buttons add and cancel
 
-      
+            //the cancel button
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.grey[300],
+                  maximumSize: Size(double.infinity, 50),
+                  foregroundColor: Colors.black87,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)
+                  )
+              ),
+              onPressed: (){
+                Navigator.pop(context);
+              },
+              child: Center(
+                child: Text(
+                  "cancel",
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal
+                  ),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 16,),
+
+            //add task button
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                maximumSize: Size(double.infinity, 50),
+                  backgroundColor: Color(0xFF004231),
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)
+                  )
+              ),
+              onPressed: (){
+                final title = _titleController.text.trim();
+                final amount = double.tryParse(_transactionAmountController.text.trim());
+                final note = _transactionNoteController.text.trim().isEmpty ? null : _transactionNoteController.text.trim();
+
+                if(title.isNotEmpty &&
+                  amount != null &&
+                    amount > 0 &&
+                    _selectedType != null &&
+                    _selectedCategory != null &&
+                    _selectedDateTime != null
+                ) {
+                  widget.onTransactionAdded(
+                    title,
+                    _selectedType!,
+                    _selectedCategory!,
+                    amount,
+                    _selectedDateTime!,
+                    note,
+                  );
+                }
+                else {
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)
+                      ),
+                      title: Text(
+                        "Missing Fields",
+                      ),
+                      content: Text(
+                          "You should fill all the fields"
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(
+                            "OK",
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+              },
+              child: Center(
+                child: Text(
+                  "add task",
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.normal
+                  ),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 16,),
+
+
           ],
         ),
       ),
