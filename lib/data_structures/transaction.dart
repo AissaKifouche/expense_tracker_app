@@ -60,14 +60,14 @@ class Transaction {
   final TransactionType transactionType;
   final String title;
   final double amount;
-  final DateTime date;
+  final DateTime dateTime;
   final Categories category;
   String? note;
 
   Transaction({
     required this.title,
     required this.amount,
-    required this.date,
+    required this.dateTime,
     required this.category,
     required this.transactionType,
     this.note,

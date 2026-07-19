@@ -17,7 +17,7 @@ class _HomePageState extends State<HomePage> {
   double totalExpense = 0;
   late double balance = totalIncome - totalExpense;
   List<Transaction> transactions = [
-    Transaction(title: "ff", amount: 12, date: DateTime.now(), category: Categories.work, transactionType: TransactionType.income, note: "everfbdfbfddddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"),
+    Transaction(title: "ff", amount: 12, dateTime: DateTime.now(), category: Categories.work, transactionType: TransactionType.income, note: "everfbdfbfddddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"),
   ];
 
   @override
