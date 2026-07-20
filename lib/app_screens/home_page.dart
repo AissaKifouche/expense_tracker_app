@@ -16,11 +16,20 @@ class _HomePageState extends State<HomePage> {
   double totalIncome = 0;
   double totalExpense = 0;
   late double balance = totalIncome - totalExpense;
-  List<Transaction> transactions = [
-    Transaction(title: "ff", amount: 12, dateTime: DateTime.now(), category: Categories.work, transactionType: TransactionType.income, note: "everfbdfbfddddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"),
-  ];
+  List<Transaction> _allTransactions = [];
 
-  void _addNewTask(String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note){}
+  void _addNewTask(String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note){
+    setState(() {
+      _allTransactions.add(Transaction(
+        title: title,
+        transactionType: transactionType,
+        category: category,
+        amount: amount,
+        dateTime: dateTime,
+        note: note,
+      ));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +174,7 @@ class _HomePageState extends State<HomePage> {
 
                 SizedBox(height: 15,),
 
-                TransactionCard(transaction: transactions[0]),
+                TransactionCard(transaction: _allTransactions[0]),
 
               ],
             ),
