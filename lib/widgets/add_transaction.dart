@@ -88,7 +88,7 @@ class _AddTransactionState extends State<AddTransaction> {
       );
     });
 
-    _transactionDateController.text = DateFormat('MMMM d, yyyy - HH:mm ').format(pickedDateTime!);
+    _transactionDateController.text = DateFormat('MMMM d, yyyy - HH:mm ').format(_selectedDateTime!);
 
   }
 
@@ -159,7 +159,7 @@ class _AddTransactionState extends State<AddTransaction> {
                       borderRadius: BorderRadius.circular(16)
                   )
               ),
-              label: Text("choose a category"),
+              label: Text("is it an income or expense"),
               enableSearch: true,
               width: double.infinity,
               expandedInsets: EdgeInsets.zero,
@@ -353,6 +353,8 @@ class _AddTransactionState extends State<AddTransaction> {
                     _selectedDateTime!,
                     note,
                   );
+
+                  Navigator.pop(context);
                 }
                 else {
                   showDialog(
@@ -384,7 +386,7 @@ class _AddTransactionState extends State<AddTransaction> {
               },
               child: Center(
                 child: Text(
-                  "add task",
+                  "add transaction",
                   style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.normal

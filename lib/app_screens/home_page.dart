@@ -16,9 +16,9 @@ class _HomePageState extends State<HomePage> {
   double totalIncome = 0;
   double totalExpense = 0;
   late double balance = totalIncome - totalExpense;
-  List<Transaction> _allTransactions = [];
+  final List<Transaction> _allTransactions = [];
 
-  void _addNewTask(String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note){
+  void _addNewTransaction(String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note){
     setState(() {
       _allTransactions.add(Transaction(
         title: title,
@@ -29,6 +29,10 @@ class _HomePageState extends State<HomePage> {
         note: note,
       ));
     });
+  }
+
+  void _deleteTransaction() {
+
   }
 
   @override
@@ -45,7 +49,7 @@ class _HomePageState extends State<HomePage> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadiusGeometry.vertical(top: Radius.circular(25)),
             ),
-            builder: (context) => AddTransaction(onTransactionAdded: _addNewTask,),
+            builder: (context) => AddTransaction(onTransactionAdded: _addNewTransaction,),
           );
         },
         backgroundColor: Color(0xFF004231),

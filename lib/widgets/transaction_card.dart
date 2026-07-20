@@ -178,7 +178,7 @@ class _TransactionCardState extends State<TransactionCard> {
         ),
         
         Text(
-          DateFormat("MMMM d, yyyy").format(widget.transaction.dateTime),
+          DateFormat("MMMM d, yyyy - HH:mm ").format(widget.transaction.dateTime),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 18,
