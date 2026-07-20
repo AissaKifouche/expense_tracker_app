@@ -15,20 +15,33 @@ class _HomePageState extends State<HomePage> {
   String username = "Aissa";
   double totalIncome = 0;
   double totalExpense = 0;
-  late double balance = totalIncome - totalExpense;
+  double get balance => totalIncome - totalExpense;
   final List<Transaction> _allTransactions = [];
 
   void _addNewTransaction(String title, TransactionType transactionType, Categories category, double amount, DateTime dateTime, String? note){
     setState(() {
-      _allTransactions.add(Transaction(
+      Transaction transaction = Transaction(
         title: title,
         transactionType: transactionType,
         category: category,
         amount: amount,
         dateTime: dateTime,
         note: note,
-      ));
+      );
+      _allTransactions.add(transaction);
+      if (transaction.transactionType == TransactionType.income) {
+        totalIncome += transaction.amount;
+      } else {
+        totalExpense += transaction.amount;
+      }
+
     });
+  }
+
+  @override
+  void initState() {
+
+    super.initState();
   }
 
   void _deleteTransaction() {
