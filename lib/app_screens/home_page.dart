@@ -163,18 +163,37 @@ class _HomePageState extends State<HomePage> {
                 SizedBox(height: 40,),
 
 
-                //last transactions title
-                Text(
-                  "Last Transactions",
-                  style: TextStyle(
-                    fontSize: 32,
-                    color: Colors.black
+                if (_allTransactions.isEmpty) ... [
+                  Center(
+                    child: Text(
+                      "There is no last transaction, tap the + button to add some",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.black
+                      ),
+                    ),
+                  )
+                ]
+
+                else ...[
+                  //last transactions title
+                  Text(
+                    "Last Transactions",
+                    style: TextStyle(
+                        fontSize: 32,
+                        color: Colors.black
+                    ),
                   ),
-                ),
 
-                SizedBox(height: 15,),
+                  SizedBox(height: 16,),
 
-                TransactionCard(transaction: _allTransactions[0]),
+                  
+                  ..._allTransactions.map((item) => TransactionCard(transaction: item)),
+                ]
+                
+
+
 
               ],
             ),
